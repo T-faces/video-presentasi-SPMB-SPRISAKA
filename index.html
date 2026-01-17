@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Presentasi SPMB SPRISAKA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&amp;family=Playfair+Display:wght@700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    .playfair {
+      font-family: 'Playfair Display', serif;
+    }
+    
+    /* Slide animations */
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: scale(1.1);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      pointer-events: none;
+    }
+    
+    .slide.active {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: auto;
+    }
+    
+    /* Text animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes fadeInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    
+    @keyframes fadeInRight {
+      from {
+        opacity: 0;
+        transform: translateX(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    
+    @keyframes scaleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+    
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.05);
+      }
+    }
+    
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+    
+    @keyframes shimmer {
+      0% {
+        background-position: -200% 0;
+      }
+      100% {
+        background-position: 200% 0;
+      }
+    }
+    
+    .animate-fade-up {
+      animation: fadeInUp 0.8s ease forwards;
+    }
+    
+    .animate-fade-left {
+      animation: fadeInLeft 0.8s ease forwards;
+    }
+    
+    .animate-fade-right {
+      animation: fadeInRight 0.8s ease forwards;
+    }
+    
+    .animate-scale {
+      animation: scaleIn 0.8s ease forwards;
+    }
+    
+    .animate-pulse-slow {
+      animation: pulse 2s ease-in-out infinite;
+    }
+    
+    .animate-float {
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    .delay-1 { animation-delay: 0.2s; }
+    .delay-2 { animation-delay: 0.4s; }
+    .delay-3 { animation-delay: 0.6s; }
+    .delay-4 { animation-delay: 0.8s; }
+    .delay-5 { animation-delay: 1s; }
+    
+    .shimmer-text {
+      background: linear-gradient(90deg, #fff 0%, #ffd700 50%, #fff 100%);
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 3s linear infinite;
+    }
+    
+    /* Particle effects */
+    .particle {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: rgba(255, 215, 0, 0.6);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    
+    /* Progress bar */
+    .progress-bar {
+      transition: width 0.3s ease;
+    }
+    
+    /* Icon styles */
+    .icon-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .icon-card:hover {
+      transform: translateY(-5px);
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full overflow-hidden">
+  <div id="app" class="relative w-full h-full overflow-hidden"><!-- Slide 1: Opening -->
+   <div id="slide-1" class="slide active">
+    <div class="absolute inset-0 bg-gradient-to-br from-indigo-900 via-purple-900 to-indigo-800"><!-- Decorative elements -->
+     <div class="absolute top-10 left-10 w-32 h-32 bg-yellow-400 rounded-full opacity-20 blur-3xl"></div>
+     <div class="absolute bottom-20 right-20 w-48 h-48 bg-pink-500 rounded-full opacity-20 blur-3xl"></div>
+     <div class="absolute top-1/2 left-1/4 w-24 h-24 bg-blue-400 rounded-full opacity-20 blur-2xl"></div><!-- Geometric patterns -->
+     <svg class="absolute top-0 left-0 w-full h-full opacity-10" viewbox="0 0 100 100" preserveaspectratio="none"><pattern id="grid" width="10" height="10" patternunits="userSpaceOnUse">
+       <path d="M 10 0 L 0 0 0 10" fill="none" stroke="white" stroke-width="0.5" />
+      </pattern> <rect width="100" height="100" fill="url(#grid)" />
+     </svg>
+    </div>
+    <div class="relative z-10 flex flex-col items-center justify-center h-full text-center px-8"><!-- Logo placeholder -->
+     <div class="mb-8 animate-scale">
+      <div class="w-28 h-28 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full flex items-center justify-center shadow-2xl animate-float">
+       <svg class="w-16 h-16 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z" />
+       </svg>
+      </div>
+     </div>
+     <h1 id="school-name" class="playfair text-5xl md:text-7xl font-bold text-white mb-4 animate-fade-up opacity-0" style="animation-delay: 0.3s;">SMP PGRI 1 Kotaagung</h1>
+     <p id="tagline" class="text-xl md:text-2xl text-yellow-300 font-medium mb-8 animate-fade-up opacity-0" style="animation-delay: 0.5s;">Membentuk Generasi Cerdas dan Berakhlak Mulia</p>
+     <div class="animate-fade-up opacity-0" style="animation-delay: 0.7s;"><span id="school-year" class="inline-block px-8 py-4 bg-gradient-to-r from-yellow-400 to-orange-500 text-indigo-900 font-bold text-2xl md:text-3xl rounded-full shadow-lg animate-pulse-slow"> SPMB 2026/2027 </span>
+     </div>
+     <p class="mt-8 text-white/80 text-lg animate-fade-up opacity-0" style="animation-delay: 0.9s;">Seleksi Penerimaan Murid Baru</p>
+    </div>
+   </div><!-- Slide 2: Keunggulan -->
+   <div id="slide-2" class="slide">
+    <div class="absolute inset-0 bg-gradient-to-br from-emerald-800 via-teal-800 to-cyan-900">
+     <div class="absolute top-20 right-10 w-40 h-40 bg-yellow-400 rounded-full opacity-20 blur-3xl"></div>
+     <div class="absolute bottom-10 left-20 w-32 h-32 bg-emerald-400 rounded-full opacity-20 blur-3xl"></div>
+    </div>
+    <div class="relative z-10 flex flex-col items-center justify-center h-full px-8 py-12">
+     <h2 class="playfair text-4xl md:text-5xl font-bold text-white mb-12 text-center animate-fade-up opacity-0">Keunggulan Kami</h2>
+     <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-5xl w-full"><!-- Card 1 -->
+      <div class="icon-card bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center animate-fade-up opacity-0 delay-1">
+       <div class="w-16 h-16 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+        <svg class="w-8 h-8 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z" />
+        </svg>
+       </div>
+       <h3 class="text-white font-bold text-lg mb-2">Akreditasi B</h3>
+       <p class="text-white/70 text-sm">Standar pendidikan terbaik</p>
+      </div><!-- Card 2 -->
+      <div class="icon-card bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center animate-fade-up opacity-0 delay-2">
+       <div class="w-16 h-16 bg-gradient-to-br from-pink-500 to-rose-500 rounded-xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+        <svg class="w-8 h-8 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+        </svg>
+       </div>
+       <h3 class="text-white font-bold text-lg mb-2">Guru Berkualitas</h3>
+       <p class="text-white/70 text-sm">Tenaga pengajar profesional</p>
+      </div><!-- Card 3 -->
+      <div class="icon-card bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center animate-fade-up opacity-0 delay-3">
+       <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-indigo-500 rounded-xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+        <svg class="w-8 h-8 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z" />
+        </svg>
+       </div>
+       <h3 class="text-white font-bold text-lg mb-2">Fasilitas Lengkap</h3>
+       <p class="text-white/70 text-sm">Lab, perpustakaan modern</p>
+      </div><!-- Card 4 -->
+      <div class="icon-card bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center animate-fade-up opacity-0 delay-4">
+       <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-violet-500 rounded-xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+        <svg class="w-8 h-8 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+        </svg>
+       </div>
+       <h3 class="text-white font-bold text-lg mb-2">Prestasi Gemilang</h3>
+       <p class="text-white/70 text-sm">Juara Prestasi Perlombaan</p>
+      </div>
+     </div>
+    </div>
+   </div><!-- Slide 3: Fasilitas Sekolah -->
+   <div id="slide-3" class="slide">
+    <div class="absolute inset-0 bg-gradient-to-br from-cyan-800 via-blue-900 to-indigo-900">
+     <div class="absolute top-10 left-20 w-36 h-36 bg-cyan-400 rounded-full opacity-20 blur-3xl"></div>
+     <div class="absolute bottom-20 right-10 w-44 h-44 bg-blue-400 rounded-full opacity-20 blur-3xl"></div>
+    </div>
+    <div class="relative z-10 flex flex-col items-center justify-center h-full px-8 py-12">
+     <h2 class="playfair text-4xl md:text-5xl font-bold text-white mb-10 text-center animate-fade-up opacity-0">Fasilitas Sekolah</h2>
+     <div class="grid grid-cols-2 md:grid-cols-4 gap-5 max-w-6xl w-full"><!-- Fasilitas 1 -->
+      <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center animate-fade-up opacity-0 delay-1">
+       <div class="text-5xl mb-3">
+        🔬
+       </div>
+       <h3 class="text-white font-bold text-base mb-2">Lab IPA</h3>
+       <p class="text-white/70 text-sm">Laboratorium lengkap</p>
+      </div><!-- Fasilitas 2 -->
+      <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center animate-fade-up opacity-0 delay-2">
+       <div class="text-5xl mb-3">
+        💻
+       </div>
+       <h3 class="text-white font-bold text-base mb-2">Lab Komputer</h3>
+       <p class="text-white/70 text-sm">Teknologi terkini</p>
+      </div><!-- Fasilitas 3 -->
+      <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center animate-fade-up opacity-0 delay-3">
+       <div class="text-5xl mb-3">
+        📚
+       </div>
+       <h3 class="text-white font-bold text-base mb-2">Perpustakaan</h3>
+       <p class="text-white/70 text-sm">Koleksi buku lengkap</p>
+      </div><!-- Fasilitas 4 -->
+      <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center animate-fade-up opacity-0 delay-4">
+       <div class="text-5xl mb-3">
+        🏀
+       </div>
+       <h3 class="text-white font-bold text-base mb-2">Lapangan Olahraga</h3>
+       <p class="text-white/70 text-sm">Basket &amp; voli</p>
+      </div>
+      </div><!-- Fasilitas 7 -->
+      <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center animate-fade-up opacity-0 delay-3">
+       <div class="text-5xl mb-3">
+        🩺
+       </div>
+       <h3 class="text-white font-bold text-base mb-2">UKS</h3>
+       <p class="text-white/70 text-sm">Unit kesehatan</p>
+      </div>
+      </div>
+     </div>
+    </div>
+   </div><!-- Slide 4: Ekstrakurikuler -->
+   <div id="slide-4" class="slide">
+    <div class="absolute inset-0 bg-gradient-to-br from-rose-800 via-pink-800 to-purple-900">
+     <div class="absolute top-10 left-20 w-36 h-36 bg-yellow-400 rounded-full opacity-20 blur-3xl"></div>
+     <div class="absolute bottom-20 right-10 w-44 h-44 bg-pink-400 rounded-full opacity-20 blur-3xl"></div>
+    </div>
+    <div class="relative z-10 flex flex-col items-center justify-center h-full px-8 py-12">
+     <h2 class="playfair text-4xl md:text-5xl font-bold text-white mb-10 text-center animate-fade-up opacity-0">Ekstrakurikuler</h2>
+     <div class="grid grid-cols-2 md:grid-cols-3 gap-6 max-w-5xl w-full"><!-- Ekskul 1 -->
+      <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center animate-fade-left opacity-0 delay-1">
+       <div class="text-5xl mb-3">
+        ⚽
+       </div>
+       <h3 class="text-white font-bold text-lg mb-2">Olahraga</h3>
+       <p class="text-white/70 text-sm">Futsal, Sepak Bola, Voli, Badminton</p>
+      </div><!-- Ekskul 2 -->
+      <!--div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center animate-fade-up opacity-0 delay-2">
+       <div class="text-5xl mb-3">
+        🎨
+       </div>
+       <h3 class="text-white font-bold text-lg mb-2">Seni</h3>
+       <p class="text-white/70 text-sm">Musik, Tari, Teater</p>
+      </div><!-- Ekskul 3>
+      <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center animate-fade-right opacity-0 delay-3">
+       <div class="text-5xl mb-3">
+        📖
+       </div>
+       <h3 class="text-white font-bold text-lg mb-2">Bahasa</h3>
+       <p class="text-white/70 text-sm">English Club, Jurnalistik</p>
+      </div><!-- Ekskul 4>
+      <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center animate-fade-left opacity-0 delay-4">
+       <div class="text-5xl mb-3">
+        🥋
+       </div>
+       <h3 class="text-white font-bold text-lg mb-2">Bela Diri</h3>
+       <p class="text-white/70 text-sm">Pencak Silat, Karate</p>
+      </div><!-- Ekskul 5-->
+      <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center animate-fade-up opacity-0 delay-1">
+       <div class="text-5xl mb-3">
+        🎤
+       </div>
+       <h3 class="text-white font-bold text-lg mb-2">Pramuka</h3>
+       <p class="text-white/70 text-sm">Kepramukaan wajib</p>
+      </div><!-- Ekskul 6>
+      <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center animate-fade-right opacity-0 delay-2">
+       <div class="text-5xl mb-3">
+        💻
+       </div>
+       <h3 class="text-white font-bold text-lg mb-2">Robotik</h3>
+       <p class="text-white/70 text-sm">Teknologi &amp; Coding</p-->
+      </div>
+     </div>
+    </div>
+   </div><!-- Slide 5: Jadwal Pendaftaran -->
+   <div id="slide-5" class="slide">
+    <div class="absolute inset-0 bg-gradient-to-br from-amber-700 via-orange-800 to-red-900">
+     <div class="absolute top-20 right-20 w-40 h-40 bg-yellow-400 rounded-full opacity-20 blur-3xl"></div>
+     <div class="absolute bottom-10 left-10 w-36 h-36 bg-orange-400 rounded-full opacity-20 blur-3xl"></div>
+    </div>
+    <div class="relative z-10 flex flex-col items-center justify-center h-full px-8 py-12">
+     <h2 class="playfair text-4xl md:text-5xl font-bold text-white mb-10 text-center animate-fade-up opacity-0">Jadwal Pendaftaran</h2>
+     <div class="max-w-3xl w-full space-y-6"><!-- Timeline -->
+      <div class="relative"><!-- Line -->
+       <div class="absolute left-8 top-0 bottom-0 w-1 bg-yellow-400/30"></div><!-- Item 1 -->
+       <div class="flex items-start gap-6 mb-8 animate-fade-left opacity-0 delay-1">
+        <div class="w-16 h-16 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full flex items-center justify-center shadow-lg flex-shrink-0 z-10"><span class="text-2xl">📝</span>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-5 flex-grow">
+         <h3 class="text-yellow-400 font-bold text-lg">Pendaftaran Gelombang I</h3>
+         <p id="registration-period" class="text-white font-medium">12 Januari - 30 April 2026</p>
+        </div>
+       </div><!-- Item 2 -->
+       <div class="flex items-start gap-6 mb-8 animate-fade-left opacity-0 delay-2">
+        <div class="w-16 h-16 bg-gradient-to-br from-pink-500 to-rose-500 rounded-full flex items-center justify-center shadow-lg flex-shrink-0 z-10"><span class="text-2xl">📋</span>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-5 flex-grow">
+         <h3 class="text-pink-400 font-bold text-lg">Pendaftaran Gelombang II</h3>
+         <p class="text-white font-medium">04 Mei - 06 Juli 2026</p>
+        </div>
+       </div><!-- Item 3 -->
+       <div class="flex items-start gap-6 mb-8 animate-fade-left opacity-0 delay-3">
+        <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-indigo-500 rounded-full flex items-center justify-center shadow-lg flex-shrink-0 z-10"><span class="text-2xl">📢</span>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-5 flex-grow">
+         <h3 class="text-blue-400 font-bold text-lg">Pengumuman</h3>
+         <p class="text-white font-medium">10 Juli 2026</p>
+        </div>
+       </div><!-- Item 4 -->
+       <div class="flex items-start gap-6 animate-fade-left opacity-0 delay-4">
+        <div class="w-16 h-16 bg-gradient-to-br from-emerald-500 to-teal-500 rounded-full flex items-center justify-center shadow-lg flex-shrink-0 z-10"><span class="text-2xl">✅</span>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-5 flex-grow">
+         <h3 class="text-emerald-400 font-bold text-lg">Daftar Ulang</h3>
+         <p class="text-white font-medium">11 - 15 Juli 2026</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div><!-- Slide 6: Syarat Pendaftaran -->
+   <div id="slide-6" class="slide">
+    <div class="absolute inset-0 bg-gradient-to-br from-teal-800 via-green-800 to-emerald-900">
+     <div class="absolute top-20 right-10 w-40 h-40 bg-yellow-400 rounded-full opacity-20 blur-3xl"></div>
+     <div class="absolute bottom-10 left-20 w-32 h-32 bg-green-400 rounded-full opacity-20 blur-3xl"></div>
+    </div>
+    <div class="relative z-10 flex flex-col items-center justify-center h-full px-8 py-12">
+     <h2 class="playfair text-4xl md:text-5xl font-bold text-white mb-10 text-center animate-fade-up opacity-0">Syarat Pendaftaran</h2>
+     <div class="max-w-4xl w-full">
+      <div class="grid md:grid-cols-2 gap-6"><!-- Kolom Kiri -->
+       <div class="space-y-4">
+        <div class="flex items-start gap-4 bg-white/10 backdrop-blur-sm rounded-xl p-5 animate-fade-left opacity-0 delay-1">
+         <div class="w-10 h-10 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full flex items-center justify-center flex-shrink-0"><span class="text-lg">✅</span>
+         </div>
+         <div>
+          <h3 class="text-white font-bold text-base mb-1">Mengisi Formulir</h3>
+          <p class="text-white/70 text-sm">Formulir pendaftaran calon siswa baru</p>
+         </div>
+        </div>
+        <div class="flex items-start gap-4 bg-white/10 backdrop-blur-sm rounded-xl p-5 animate-fade-left opacity-0 delay-2">
+         <div class="w-10 h-10 bg-gradient-to-br from-pink-500 to-rose-500 rounded-full flex items-center justify-center flex-shrink-0"><span class="text-lg">✅</span>
+         </div>
+         <div>
+          <h3 class="text-white font-bold text-base mb-1">Fotocopy Identitas Raport</h3>
+          <p class="text-white/70 text-sm">Fotokopi halaman identitas raport</p>
+         </div>
+        </div>
+        <div class="flex items-start gap-4 bg-white/10 backdrop-blur-sm rounded-xl p-5 animate-fade-left opacity-0 delay-3">
+         <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-500 rounded-full flex items-center justify-center flex-shrink-0"><span class="text-lg">✅</span>
+         </div>
+         <div>
+          <h3 class="text-white font-bold text-base mb-1">Fotocopy Kartu Keluarga</h3>
+          <p class="text-white/70 text-sm">Fotokopi Kartu Keluarga (KK)
+
+</p>
+         </div>
+        </div>
+        <div class="flex items-start gap-4 bg-white/10 backdrop-blur-sm rounded-xl p-5 animate-fade-left opacity-0 delay-4">
+         <div class="w-10 h-10 bg-gradient-to-br from-purple-500 to-violet-500 rounded-full flex items-center justify-center flex-shrink-0"><span class="text-lg">✅</span>
+         </div>
+         <div>
+          <h3 class="text-white font-bold text-base mb-1">Fotocopy Ijazah/SKHU</h3>
+          <p class="text-white/70 text-sm">1 Lembar fotokopi Ijazah atau SKHU (dapat menyusul)</p>
+         </div>
+        </div>
+       </div><!-- Kolom Kanan -->
+       <div class="space-y-4">
+        <div class="flex items-start gap-4 bg-white/10 backdrop-blur-sm rounded-xl p-5 animate-fade-right opacity-0 delay-1">
+         <div class="w-10 h-10 bg-gradient-to-br from-emerald-500 to-teal-500 rounded-full flex items-center justify-center flex-shrink-0"><span class="text-lg">✅</span>
+         </div>
+         <div>
+          <h3 class="text-white font-bold text-base mb-1">Pas Foto</h3>
+          <p class="text-white/70 text-sm">Ukuran 3x4 sebanyak 3 lembar</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div><!-- Slide 7: Kontak & Penutup -->
+   <div id="slide-7" class="slide">
+    <div class="absolute inset-0 bg-gradient-to-br from-indigo-900 via-purple-900 to-pink-900">
+     <div class="absolute top-10 left-10 w-32 h-32 bg-yellow-400 rounded-full opacity-20 blur-3xl"></div>
+     <div class="absolute bottom-20 right-20 w-48 h-48 bg-pink-500 rounded-full opacity-20 blur-3xl"></div>
+     <div class="absolute top-1/2 right-1/4 w-24 h-24 bg-blue-400 rounded-full opacity-20 blur-2xl"></div>
+    </div>
+    <div class="relative z-10 flex flex-col items-center justify-center h-full text-center px-8">
+     <div class="animate-scale opacity-0">
+      <h2 class="playfair text-4xl md:text-6xl font-bold text-white mb-6">Bergabunglah Bersama Kami!</h2>
+     </div>
+     <p class="text-xl text-white/80 mb-10 max-w-2xl animate-fade-up opacity-0 delay-1">Raih masa depan gemilang bersama <span id="school-name-footer" class="text-yellow-400 font-semibold">SMP PGRI 1 Kotaagung</span></p>
+     <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 max-w-md w-full animate-fade-up opacity-0 delay-2">
+      <h3 class="text-white font-bold text-xl mb-6">Informasi &amp; Pendaftaran</h3>
+      <div class="space-y-4 text-left">
+       <div class="flex items-center gap-4">
+        <div class="w-12 h-12 bg-gradient-to-br from-green-400 to-emerald-500 rounded-full flex items-center justify-center">
+         <svg class="w-6 h-6 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+         </svg>
+        </div>
+        <div>
+         <p class="text-white/60 text-sm">WhatsApp</p>
+         <p id="contact-info" class="text-white font-medium">0822-3556-3632</p>
+        </div>
+       </div>
+       <div class="flex items-center gap-4">
+        <div class="w-12 h-12 bg-gradient-to-br from-blue-400 to-indigo-500 rounded-full flex items-center justify-center">
+         <svg class="w-6 h-6 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
+         </svg>
+        </div>
+        <div>
+         <p class="text-white/60 text-sm">Alamat</p>
+         <p class="text-white font-medium">Jl.Ir.Hi. Juanda Way Tuba Kuripan, Kotaagung</p>
+        </div>
+       </div>
+       <div class="flex items-center gap-4">
+        <div class="w-12 h-12 bg-gradient-to-br from-red-400 to-pink-500 rounded-full flex items-center justify-center">
+         <svg class="w-6 h-6 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+         </svg>
+        </div>
+        <div>
+         <p class="text-white/60 text-sm">Email</p>
+         <p class="text-white font-medium">smppgrikotaagung@gmail.com</p>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="mt-10 animate-fade-up opacity-0 delay-3">
+      <p class="text-yellow-400 text-xl font-bold shimmer-text">DAFTAR SEKARANG!</p>
+     </div>
+    </div>
+   </div><!-- Navigation Controls -->
+   <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 z-50 flex items-center gap-4"><button id="prev-btn" class="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-white/30 transition-colors disabled:opacity-30 disabled:cursor-not-allowed">
+     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+     </svg></button> <!-- Slide indicators -->
+    <div class="flex gap-2"><button class="slide-indicator w-3 h-3 rounded-full bg-white/50 transition-all" data-slide="1"></button> <button class="slide-indicator w-3 h-3 rounded-full bg-white/50 transition-all" data-slide="2"></button> <button class="slide-indicator w-3 h-3 rounded-full bg-white/50 transition-all" data-slide="3"></button> <button class="slide-indicator w-3 h-3 rounded-full bg-white/50 transition-all" data-slide="4"></button> <button class="slide-indicator w-3 h-3 rounded-full bg-white/50 transition-all" data-slide="5"></button> <button class="slide-indicator w-3 h-3 rounded-full bg-white/50 transition-all" data-slide="6"></button> <button class="slide-indicator w-3 h-3 rounded-full bg-white/50 transition-all" data-slide="7"></button>
+    </div><button id="next-btn" class="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-white/30 transition-colors disabled:opacity-30 disabled:cursor-not-allowed">
+     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+     </svg></button> <!-- Play/Pause button --> <button id="play-btn" class="w-12 h-12 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full flex items-center justify-center text-white shadow-lg hover:scale-105 transition-transform">
+     <svg id="play-icon" class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24"><path d="M8 5v14l11-7z" />
+     </svg>
+     <svg id="pause-icon" class="w-6 h-6 hidden" fill="currentColor" viewbox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+     </svg></button>
+   </div><!-- Progress bar -->
+   <div class="absolute bottom-0 left-0 right-0 h-1 bg-white/20 z-50">
+    <div id="progress-bar" class="progress-bar h-full bg-gradient-to-r from-yellow-400 to-orange-500" style="width: 0%"></div>
+   </div>
+  </div>
+  <script>
+    const defaultConfig = {
+      school_name: 'SMP PGRI 1 Kotaagung',
+      tagline: 'Membentuk Generasi Cerdas dan Berakhlak Mulia',
+      registration_period: '1 - 30 Juni 2026',
+      contact_info: '0812-3456-7890',
+      school_year: 'SPMB 2026/2027',
+      primary_color: '#6366f1',
+      secondary_color: '#f59e0b',
+      text_color: '#ffffff'
+    };
+    
+    let currentSlide = 1;
+    const totalSlides = 7;
+    let isPlaying = false;
+    let autoPlayInterval = null;
+    let progressInterval = null;
+    const slideDuration = 5000;
+    
+    function showSlide(slideNum) {
+      document.querySelectorAll('.slide').forEach(slide => {
+        slide.classList.remove('active');
+      });
+      
+      const targetSlide = document.getElementById(`slide-${slideNum}`);
+      if (targetSlide) {
+        targetSlide.classList.add('active');
+        
+        targetSlide.querySelectorAll('.animate-fade-up, .animate-fade-left, .animate-fade-right, .animate-scale').forEach(el => {
+          el.style.animation = 'none';
+          el.offsetHeight;
+          el.style.animation = '';
+        });
+      }
+      
+      currentSlide = slideNum;
+      updateIndicators();
+      updateNavButtons();
+      resetProgress();
+    }
+    
+    function updateIndicators() {
+      document.querySelectorAll('.slide-indicator').forEach((indicator, index) => {
+        if (index + 1 === currentSlide) {
+          indicator.classList.add('bg-white', 'w-8');
+          indicator.classList.remove('bg-white/50', 'w-3');
+        } else {
+          indicator.classList.remove('bg-white', 'w-8');
+          indicator.classList.add('bg-white/50', 'w-3');
+        }
+      });
+    }
+    
+    function updateNavButtons() {
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+      
+      prevBtn.disabled = currentSlide === 1;
+      nextBtn.disabled = currentSlide === totalSlides;
+    }
+    
+    function nextSlide() {
+      if (currentSlide < totalSlides) {
+        showSlide(currentSlide + 1);
+      } else if (isPlaying) {
+        showSlide(1);
+      }
+    }
+    
+    function prevSlide() {
+      if (currentSlide > 1) {
+        showSlide(currentSlide - 1);
+      }
+    }
+    
+    function resetProgress() {
+      const progressBar = document.getElementById('progress-bar');
+      progressBar.style.transition = 'none';
+      progressBar.style.width = '0%';
+      
+      if (progressInterval) {
+        clearInterval(progressInterval);
+      }
+      
+      if (isPlaying) {
+        setTimeout(() => {
+          progressBar.style.transition = `width ${slideDuration}ms linear`;
+          progressBar.style.width = '100%';
+        }, 50);
+      }
+    }
+    
+    function togglePlay() {
+      isPlaying = !isPlaying;
+      const playIcon = document.getElementById('play-icon');
+      const pauseIcon = document.getElementById('pause-icon');
+      
+      if (isPlaying) {
+        playIcon.classList.add('hidden');
+        pauseIcon.classList.remove('hidden');
+        
+        resetProgress();
+        autoPlayInterval = setInterval(() => {
+          nextSlide();
+        }, slideDuration);
+      } else {
+        playIcon.classList.remove('hidden');
+        pauseIcon.classList.add('hidden');
+        
+        if (autoPlayInterval) {
+          clearInterval(autoPlayInterval);
+          autoPlayInterval = null;
+        }
+        
+        const progressBar = document.getElementById('progress-bar');
+        progressBar.style.transition = 'none';
+        progressBar.style.width = '0%';
+      }
+    }
+    
+    document.getElementById('prev-btn').addEventListener('click', prevSlide);
+    document.getElementById('next-btn').addEventListener('click', nextSlide);
+    document.getElementById('play-btn').addEventListener('click', togglePlay);
+    
+    document.querySelectorAll('.slide-indicator').forEach(indicator => {
+      indicator.addEventListener('click', () => {
+        const slideNum = parseInt(indicator.dataset.slide);
+        showSlide(slideNum);
+        
+        if (isPlaying) {
+          clearInterval(autoPlayInterval);
+          autoPlayInterval = setInterval(nextSlide, slideDuration);
+        }
+      });
+    });
+    
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+      if (e.key === ' ') {
+        e.preventDefault();
+        togglePlay();
+      }
+    });
+    
+    async function onConfigChange(config) {
+      const schoolNameEl = document.getElementById('school-name');
+      const schoolNameFooterEl = document.getElementById('school-name-footer');
+      const taglineEl = document.getElementById('tagline');
+      const registrationPeriodEl = document.getElementById('registration-period');
+      const contactInfoEl = document.getElementById('contact-info');
+      const schoolYearEl = document.getElementById('school-year');
+      
+      if (schoolNameEl) {
+        schoolNameEl.textContent = config.school_name || defaultConfig.school_name;
+      }
+      if (schoolNameFooterEl) {
+        schoolNameFooterEl.textContent = config.school_name || defaultConfig.school_name;
+      }
+      if (taglineEl) {
+        taglineEl.textContent = config.tagline || defaultConfig.tagline;
+      }
+      if (registrationPeriodEl) {
+        registrationPeriodEl.textContent = config.registration_period || defaultConfig.registration_period;
+      }
+      if (contactInfoEl) {
+        contactInfoEl.textContent = config.contact_info || defaultConfig.contact_info;
+      }
+      if (schoolYearEl) {
+        schoolYearEl.textContent = config.school_year || defaultConfig.school_year;
+      }
+    }
+    
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+    
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ['school_name', config.school_name || defaultConfig.school_name],
+        ['tagline', config.tagline || defaultConfig.tagline],
+        ['registration_period', config.registration_period || defaultConfig.registration_period],
+        ['contact_info', config.contact_info || defaultConfig.contact_info],
+        ['school_year', config.school_year || defaultConfig.school_year]
+      ]);
+    }
+    
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+    
+    showSlide(1);
+    updateIndicators();
+    updateNavButtons();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9bf2ee3f90d940b4',t:'MTc2ODYyMjI3MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
